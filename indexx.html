@@ -1,0 +1,3980 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#07111f"
+  >
+
+  <title>
+    Alerta360 — Sistema Multirriesgo
+  </title>
+
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    :root {
+
+      --bg: #07111f;
+      --panel: #0f1b2d;
+      --panel2: #162337;
+      --border: #26364d;
+
+      --text: #f8fafc;
+      --muted: #94a3b8;
+
+      --primary: #2563eb;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+
+    }
+
+
+    body {
+
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      background:
+        var(--bg);
+
+      color:
+        var(--text);
+
+      min-height:
+        100vh;
+
+      overflow-x:
+        hidden;
+
+    }
+
+
+    /* =================================
+       HEADER
+    ================================= */
+
+    header {
+
+      height:
+        70px;
+
+      background:
+        rgba(15,27,45,.97);
+
+      border-bottom:
+        1px solid var(--border);
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      padding:
+        0 22px;
+
+      position:
+        relative;
+
+      z-index:
+        1000;
+
+    }
+
+
+    .brand {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      gap:
+        12px;
+
+    }
+
+
+    .brand-icon {
+
+      width:
+        42px;
+
+      height:
+        42px;
+
+      border-radius:
+        12px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #2563eb,
+          #7c3aed
+        );
+
+      display:
+        grid;
+
+      place-items:
+        center;
+
+      font-size:
+        22px;
+
+    }
+
+
+    .brand h1 {
+
+      font-size:
+        19px;
+
+      font-weight:
+        800;
+
+    }
+
+
+    .brand p {
+
+      color:
+        var(--muted);
+
+      font-size:
+        11px;
+
+      margin-top:
+        2px;
+
+    }
+
+
+    .system-status {
+
+      padding:
+        8px 13px;
+
+      border-radius:
+        30px;
+
+      background:
+        rgba(34,197,94,.12);
+
+      color:
+        #86efac;
+
+      border:
+        1px solid
+        rgba(34,197,94,.25);
+
+      font-size:
+        12px;
+
+      font-weight:
+        700;
+
+      white-space:
+        nowrap;
+
+    }
+
+
+    /* =================================
+       MAIN
+    ================================= */
+
+    .main {
+
+      min-height:
+        calc(100vh - 70px);
+
+      display:
+        grid;
+
+      grid-template-columns:
+        350px 1fr;
+
+    }
+
+
+    /* =================================
+       SIDEBAR
+    ================================= */
+
+    .sidebar {
+
+      background:
+        var(--panel);
+
+      border-right:
+        1px solid var(--border);
+
+      padding:
+        18px;
+
+      overflow-y:
+        auto;
+
+      z-index:
+        900;
+
+    }
+
+
+    .section {
+
+      margin-bottom:
+        22px;
+
+    }
+
+
+    .section-title {
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      align-items:
+        center;
+
+      margin-bottom:
+        11px;
+
+    }
+
+
+    .section-title h2 {
+
+      font-size:
+        14px;
+
+    }
+
+
+    .section-title span {
+
+      color:
+        var(--muted);
+
+      font-size:
+        11px;
+
+    }
+
+
+    /* =================================
+       RISK CARDS
+    ================================= */
+
+    .risk-grid {
+
+      display:
+        grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap:
+        8px;
+
+    }
+
+
+    .risk-card {
+
+      border:
+        1px solid var(--border);
+
+      background:
+        var(--panel2);
+
+      border-radius:
+        12px;
+
+      padding:
+        12px;
+
+      cursor:
+        pointer;
+
+      transition:
+        .2s;
+
+      user-select:
+        none;
+
+    }
+
+
+    .risk-card:hover {
+
+      transform:
+        translateY(-1px);
+
+      border-color:
+        #475569;
+
+    }
+
+
+    .risk-card.active {
+
+      border-color:
+        var(--primary);
+
+      background:
+        rgba(37,99,235,.14);
+
+      box-shadow:
+        0 0 0 1px
+        rgba(37,99,235,.2);
+
+    }
+
+
+    .risk-icon {
+
+      font-size:
+        23px;
+
+      margin-bottom:
+        7px;
+
+    }
+
+
+    .risk-name {
+
+      font-size:
+        12px;
+
+      font-weight:
+        700;
+
+    }
+
+
+    .risk-description {
+
+      color:
+        var(--muted);
+
+      font-size:
+        10px;
+
+      margin-top:
+        3px;
+
+    }
+
+
+    /* =================================
+       SETTINGS
+    ================================= */
+
+    .setting {
+
+      background:
+        var(--panel2);
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        12px;
+
+      padding:
+        13px;
+
+      margin-bottom:
+        9px;
+
+    }
+
+
+    .setting label {
+
+      display:
+        block;
+
+      color:
+        var(--muted);
+
+      font-size:
+        11px;
+
+      margin-bottom:
+        7px;
+
+    }
+
+
+    select {
+
+      width:
+        100%;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        #0b1627;
+
+      color:
+        var(--text);
+
+      padding:
+        10px;
+
+      border-radius:
+        9px;
+
+      outline:
+        none;
+
+    }
+
+
+    input[type="range"] {
+
+      width:
+        100%;
+
+      accent-color:
+        var(--primary);
+
+    }
+
+
+    .range-value {
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      color:
+        var(--muted);
+
+      font-size:
+        10px;
+
+      margin-top:
+        5px;
+
+    }
+
+
+    /* =================================
+       BUTTONS
+    ================================= */
+
+    .btn {
+
+      width:
+        100%;
+
+      border:
+        none;
+
+      border-radius:
+        10px;
+
+      padding:
+        11px 13px;
+
+      cursor:
+        pointer;
+
+      font-weight:
+        700;
+
+      color:
+        white;
+
+      background:
+        var(--primary);
+
+      margin-bottom:
+        8px;
+
+      transition:
+        .2s;
+
+    }
+
+
+    .btn:hover {
+
+      filter:
+        brightness(1.1);
+
+    }
+
+
+    .btn.secondary {
+
+      background:
+        #334155;
+
+    }
+
+
+    .btn.success {
+
+      background:
+        #15803d;
+
+    }
+
+
+    .btn.active {
+
+      background:
+        #166534;
+
+    }
+
+
+    .btn.danger {
+
+      background:
+        #b91c1c;
+
+    }
+
+
+    /* =================================
+       MAP
+    ================================= */
+
+    .map-area {
+
+      position:
+        relative;
+
+      min-width:
+        0;
+
+      height:
+        calc(100vh - 70px);
+
+    }
+
+
+    #map {
+
+      width:
+        100%;
+
+      height:
+        100%;
+
+    }
+
+
+    /* =================================
+       MAP INFO
+    ================================= */
+
+    .map-topbar {
+
+      position:
+        absolute;
+
+      top:
+        15px;
+
+      left:
+        15px;
+
+      right:
+        15px;
+
+      z-index:
+        500;
+
+      display:
+        flex;
+
+      justify-content:
+        space-between;
+
+      pointer-events:
+        none;
+
+    }
+
+
+    .map-pill {
+
+      background:
+        rgba(7,17,31,.90);
+
+      border:
+        1px solid var(--border);
+
+      border-radius:
+        12px;
+
+      padding:
+        10px 13px;
+
+      backdrop-filter:
+        blur(10px);
+
+      font-size:
+        12px;
+
+    }
+
+
+    .map-pill strong {
+
+      display:
+        block;
+
+      margin-bottom:
+        3px;
+
+    }
+
+
+    .map-pill small {
+
+      color:
+        var(--muted);
+
+    }
+
+
+    /* =================================
+       ALERT PANEL
+    ================================= */
+
+    .alerts-panel {
+
+      position:
+        absolute;
+
+      right:
+        15px;
+
+      bottom:
+        15px;
+
+      width:
+        min(390px, calc(100% - 30px));
+
+      max-height:
+        400px;
+
+      overflow-y:
+        auto;
+
+      z-index:
+        600;
+
+    }
+
+
+    .alert-card {
+
+      background:
+        rgba(15,27,45,.96);
+
+      border:
+        1px solid var(--border);
+
+      border-left:
+        5px solid var(--success);
+
+      border-radius:
+        12px;
+
+      padding:
+        13px;
+
+      margin-top:
+        8px;
+
+      backdrop-filter:
+        blur(10px);
+
+      box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+
+    }
+
+
+    .alert-card.warning {
+
+      border-left-color:
+        var(--warning);
+
+    }
+
+
+    .alert-card.danger {
+
+      border-left-color:
+        var(--danger);
+
+    }
+
+
+    .alert-header {
+
+      display:
+        flex;
+
+      align-items:
+        center;
+
+      justify-content:
+        space-between;
+
+      margin-bottom:
+        7px;
+
+    }
+
+
+    .alert-title {
+
+      font-size:
+        13px;
+
+      font-weight:
+        800;
+
+    }
+
+
+    .alert-level {
+
+      font-size:
+        9px;
+
+      padding:
+        4px 7px;
+
+      border-radius:
+        20px;
+
+      background:
+        rgba(255,255,255,.08);
+
+    }
+
+
+    .alert-data {
+
+      color:
+        #cbd5e1;
+
+      font-size:
+        11px;
+
+      line-height:
+        1.7;
+
+    }
+
+
+    /* =================================
+       MODAL
+    ================================= */
+
+    .overlay {
+
+      display:
+        none;
+
+      position:
+        fixed;
+
+      inset:
+        0;
+
+      background:
+        rgba(127,29,29,.90);
+
+      z-index:
+        99999;
+
+      align-items:
+        center;
+
+      justify-content:
+        center;
+
+      padding:
+        20px;
+
+    }
+
+
+    .overlay.show {
+
+      display:
+        flex;
+
+    }
+
+
+    .emergency-box {
+
+      width:
+        min(520px,95%);
+
+      background:
+        #111827;
+
+      border:
+        2px solid #ef4444;
+
+      border-radius:
+        20px;
+
+      padding:
+        28px;
+
+      text-align:
+        center;
+
+      box-shadow:
+        0 0 70px
+        rgba(239,68,68,.55);
+
+      animation:
+        emergencyPulse
+        .7s infinite alternate;
+
+    }
+
+
+    @keyframes emergencyPulse {
+
+      from {
+
+        transform:
+          scale(1);
+
+      }
+
+      to {
+
+        transform:
+          scale(1.025);
+
+      }
+
+    }
+
+
+    .emergency-icon {
+
+      font-size:
+        55px;
+
+      margin-bottom:
+        10px;
+
+    }
+
+
+    .emergency-box h2 {
+
+      color:
+        #fca5a5;
+
+      font-size:
+        27px;
+
+    }
+
+
+    .emergency-value {
+
+      font-size:
+        58px;
+
+      font-weight:
+        900;
+
+      margin:
+        15px 0;
+
+    }
+
+
+    .emergency-box p {
+
+      color:
+        #cbd5e1;
+
+      font-size:
+        13px;
+
+      line-height:
+        1.7;
+
+      margin-bottom:
+        20px;
+
+    }
+
+
+    /* =================================
+       MOBILE NAV
+    ================================= */
+
+    .mobile-nav {
+
+      display:
+        none;
+
+    }
+
+
+    /* =================================
+       RESPONSIVE
+    ================================= */
+
+    @media (max-width:900px) {
+
+      header {
+
+        height:
+          62px;
+
+        padding:
+          0 12px;
+
+      }
+
+
+      .brand h1 {
+
+        font-size:
+          16px;
+
+      }
+
+
+      .brand p {
+
+        display:
+          none;
+
+      }
+
+
+      .system-status {
+
+        font-size:
+          10px;
+
+        padding:
+          7px 9px;
+
+      }
+
+
+      .main {
+
+        display:
+          block;
+
+      }
+
+
+      .sidebar {
+
+        position:
+          fixed;
+
+        left:
+          0;
+
+        bottom:
+          62px;
+
+        width:
+          100%;
+
+        max-height:
+          72vh;
+
+        border-right:
+          none;
+
+        border-top:
+          1px solid var(--border);
+
+        transform:
+          translateY(110%);
+
+        transition:
+          .3s;
+
+        z-index:
+          5000;
+
+      }
+
+
+      .sidebar.open {
+
+        transform:
+          translateY(0);
+
+      }
+
+
+      .map-area {
+
+        height:
+          calc(100vh - 62px);
+
+      }
+
+
+      .mobile-nav {
+
+        display:
+          flex;
+
+        position:
+          fixed;
+
+        bottom:
+          0;
+
+        left:
+          0;
+
+        right:
+          0;
+
+        height:
+          62px;
+
+        background:
+          rgba(15,27,45,.98);
+
+        border-top:
+          1px solid var(--border);
+
+        z-index:
+          6000;
+
+        justify-content:
+          space-around;
+
+        align-items:
+          center;
+
+      }
+
+
+      .mobile-nav button {
+
+        border:
+          none;
+
+        background:
+          transparent;
+
+        color:
+          #cbd5e1;
+
+        font-size:
+          10px;
+
+        cursor:
+          pointer;
+
+      }
+
+
+      .mobile-nav button span {
+
+        display:
+          block;
+
+        font-size:
+          20px;
+
+        margin-bottom:
+          2px;
+
+      }
+
+
+      .alerts-panel {
+
+        bottom:
+          72px;
+
+      }
+
+    }
+
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+<!-- =================================
+     HEADER
+================================= -->
+
+<header>
+
+  <div class="brand">
+
+    <div class="brand-icon">
+      🚨
+    </div>
+
+    <div>
+
+      <h1>
+        Alerta360
+      </h1>
+
+      <p>
+        Plataforma inteligente de gestión de riesgos
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div
+    id="systemStatus"
+    class="system-status">
+
+    ● Sistema activo
+
+  </div>
+
+</header>
+
+
+
+<!-- =================================
+     MAIN
+================================= -->
+
+<main class="main">
+
+
+  <!-- =================================
+       SIDEBAR
+  ================================== -->
+
+  <aside
+    id="sidebar"
+    class="sidebar">
+
+
+    <!-- RIESGOS -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Tipos de riesgo
+        </h2>
+
+        <span>
+          Selecciona
+        </span>
+
+      </div>
+
+
+      <div class="risk-grid">
+
+
+        <div
+          class="risk-card active"
+          data-risk="sismo"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            🌎
+          </div>
+
+          <div class="risk-name">
+            Sismo
+          </div>
+
+          <div class="risk-description">
+            Actividad sísmica
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="inundacion"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            🌧️
+          </div>
+
+          <div class="risk-name">
+            Inundación
+          </div>
+
+          <div class="risk-description">
+            Riesgo hídrico
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="deslizamiento"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            ⛰️
+          </div>
+
+          <div class="risk-name">
+            Deslizamiento
+          </div>
+
+          <div class="risk-description">
+            Movimiento de tierra
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="incendio"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            🔥
+          </div>
+
+          <div class="risk-name">
+            Incendio
+          </div>
+
+          <div class="risk-description">
+            Fuego forestal
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="volcan"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            🌋
+          </div>
+
+          <div class="risk-name">
+            Volcán
+          </div>
+
+          <div class="risk-description">
+            Actividad volcánica
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="tormenta"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            ⚡
+          </div>
+
+          <div class="risk-name">
+            Tormenta
+          </div>
+
+          <div class="risk-description">
+            Tormentas severas
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="viento"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            🌪️
+          </div>
+
+          <div class="risk-name">
+            Vientos
+          </div>
+
+          <div class="risk-description">
+            Vientos fuertes
+          </div>
+
+        </div>
+
+
+        <div
+          class="risk-card"
+          data-risk="tsunami"
+          onclick="toggleRisk(this)">
+
+          <div class="risk-icon">
+            🌊
+          </div>
+
+          <div class="risk-name">
+            Tsunami
+          </div>
+
+          <div class="risk-description">
+            Riesgo costero
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+
+
+    <!-- RADIO -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Radio de alerta
+        </h2>
+
+      </div>
+
+
+      <div class="setting">
+
+        <label>
+          Distancia desde tu ubicación
+        </label>
+
+
+        <input
+          id="radius"
+          type="range"
+          min="5"
+          max="250"
+          step="5"
+          value="50"
+          oninput="actualizarRadio()"
+        >
+
+
+        <div class="range-value">
+
+          <span>
+            5 km
+          </span>
+
+          <strong id="radiusValue">
+            50 km
+          </strong>
+
+          <span>
+            250 km
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- SISMOS -->
+
+    <section
+      id="earthquakeSettings"
+      class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Sensibilidad sísmica
+        </h2>
+
+      </div>
+
+
+      <div class="setting">
+
+        <label>
+          Magnitud mínima para alertar
+        </label>
+
+
+        <select
+          id="minMagnitude">
+
+          <option value="2">
+            M2.0
+          </option>
+
+          <option value="3" selected>
+            M3.0
+          </option>
+
+          <option value="4">
+            M4.0
+          </option>
+
+          <option value="5">
+            M5.0
+          </option>
+
+        </select>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- UBICACIÓN -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Ubicación
+        </h2>
+
+        <span>
+          GPS
+        </span>
+
+      </div>
+
+
+      <div class="setting">
+
+        <label>
+          Estado de ubicación
+        </label>
+
+
+        <div
+          id="locationStatus"
+          style="
+            color:#94a3b8;
+            font-size:11px;
+            line-height:1.7;
+          ">
+
+          📍 Ubicación inicial:
+          Bogotá
+
+        </div>
+
+      </div>
+
+
+      <button
+        class="btn"
+        onclick="obtenerUbicacion()">
+
+        📍 Activar ubicación en tiempo real
+
+      </button>
+
+
+      <button
+        class="btn secondary"
+        onclick="detenerUbicacion()">
+
+        ⏹ Detener seguimiento
+
+      </button>
+
+    </section>
+
+
+
+    <!-- AUDIO -->
+
+    <section class="section">
+
+      <div class="section-title">
+
+        <h2>
+          Alertas
+        </h2>
+
+      </div>
+
+
+      <button
+        id="audioButton"
+        class="btn success"
+        onclick="activarAudio()">
+
+        🔊 Activar sonido
+
+      </button>
+
+
+      <button
+        class="btn secondary"
+        onclick="probarAlarma()">
+
+        🔔 Probar alarma
+
+      </button>
+
+
+      <button
+        class="btn secondary"
+        onclick="simularEvento()">
+
+        🧪 Simular alerta
+
+      </button>
+
+    </section>
+
+
+  </aside>
+
+
+
+  <!-- =================================
+       MAPA
+  ================================== -->
+
+  <section class="map-area">
+
+
+    <div class="map-topbar">
+
+
+      <div class="map-pill">
+
+        <strong>
+          🗺️ Monitoreo
+        </strong>
+
+        <small id="mapInfo">
+
+          Radio:
+          50 km
+
+        </small>
+
+      </div>
+
+
+      <div class="map-pill">
+
+        <strong>
+          📡 Estado
+        </strong>
+
+        <small>
+          Monitoreo sísmico activo
+        </small>
+
+      </div>
+
+
+    </div>
+
+
+    <div id="map"></div>
+
+
+    <div
+      id="alertsPanel"
+      class="alerts-panel">
+
+    </div>
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =================================
+     MOBILE NAV
+================================= -->
+
+<nav class="mobile-nav">
+
+
+  <button
+    onclick="toggleSidebar()">
+
+    <span>
+      ⚙️
+    </span>
+
+    Configurar
+
+  </button>
+
+
+  <button
+    onclick="obtenerUbicacion()">
+
+    <span>
+      📍
+    </span>
+
+    GPS
+
+  </button>
+
+
+  <button
+    onclick="centrarMapa()">
+
+    <span>
+      🗺️
+    </span>
+
+    Mapa
+
+  </button>
+
+
+  <button
+    onclick="probarAlarma()">
+
+    <span>
+      🔔
+    </span>
+
+    Alarma
+
+  </button>
+
+
+</nav>
+
+
+
+<!-- =================================
+     EMERGENCY MODAL
+================================= -->
+
+<div
+  id="emergencyOverlay"
+  class="overlay">
+
+
+  <div class="emergency-box">
+
+
+    <div class="emergency-icon">
+      🚨
+    </div>
+
+
+    <h2>
+      ALERTA DE RIESGO
+    </h2>
+
+
+    <div
+      id="emergencyValue"
+      class="emergency-value">
+
+      M5.0
+
+    </div>
+
+
+    <p
+      id="emergencyText">
+
+      Se ha detectado un evento
+      potencialmente peligroso.
+
+    </p>
+
+
+    <button
+      class="btn danger"
+      onclick="cerrarEmergencia()">
+
+      Entendido
+
+    </button>
+
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =================================================
+   CONFIGURACIÓN
+================================================= */
+
+
+/*
+ * Ubicación inicial.
+ *
+ * Si el usuario no concede GPS,
+ * se utiliza Bogotá.
+ */
+
+const DEFAULT_LOCATION = {
+
+  lat: 4.7110,
+
+  lng: -74.0721
+
+};
+
+
+/*
+ * Ubicación actual del usuario.
+ */
+
+let userLocation = {
+
+  ...DEFAULT_LOCATION
+
+};
+
+
+/*
+ * Radio de alerta.
+ */
+
+let alertRadius = 50;
+
+
+/*
+ * Riesgos activos.
+ */
+
+const activeRisks =
+
+  new Set([
+
+    "sismo"
+
+  ]);
+
+
+/*
+ * Google Maps.
+ */
+
+let map;
+
+
+/*
+ * Marcador de usuario.
+ */
+
+let userMarker = null;
+
+
+/*
+ * Círculo de alerta.
+ */
+
+let userRadiusCircle = null;
+
+
+/*
+ * Marcadores sísmicos.
+ */
+
+let eventMarkers = [];
+
+
+/*
+ * ID del seguimiento GPS.
+ */
+
+let locationWatchId = null;
+
+
+/*
+ * Audio.
+ */
+
+let audioContext = null;
+
+let audioEnabled = false;
+
+
+/*
+ * Eventos ya notificados.
+ */
+
+const processedEvents =
+  new Set();
+
+
+/* =================================================
+   INICIALIZAR MAPA
+================================================= */
+
+function initMap() {
+
+
+  map =
+    new google.maps.Map(
+
+      document.getElementById(
+        "map"
+      ),
+
+      {
+
+        center:
+          DEFAULT_LOCATION,
+
+        zoom:
+          8,
+
+        mapTypeId:
+          "terrain",
+
+        streetViewControl:
+          false,
+
+        fullscreenControl:
+          true,
+
+        mapTypeControl:
+          true
+
+      }
+
+    );
+
+
+  /*
+   * Mostrar posición inicial.
+   */
+
+  mostrarUbicacion();
+
+
+  /*
+   * Cargar sismos.
+   */
+
+  cargarSismos();
+
+
+  /*
+   * Actualización automática.
+   */
+
+  setInterval(
+
+    cargarSismos,
+
+    5 * 60 * 1000
+
+  );
+
+}
+
+
+/* =================================================
+   ACTIVAR / DESACTIVAR RIESGOS
+================================================= */
+
+function toggleRisk(card) {
+
+
+  const risk =
+    card.dataset.risk;
+
+
+  if (
+    activeRisks.has(risk)
+  ) {
+
+
+    if (
+      activeRisks.size === 1
+    ) {
+
+      alert(
+        "Debes mantener al menos un riesgo activo."
+      );
+
+      return;
+
+    }
+
+
+    activeRisks.delete(
+      risk
+    );
+
+
+    card.classList.remove(
+      "active"
+    );
+
+
+  } else {
+
+
+    activeRisks.add(
+      risk
+    );
+
+
+    card.classList.add(
+      "active"
+    );
+
+  }
+
+
+  document.getElementById(
+    "earthquakeSettings"
+  ).style.display =
+
+    activeRisks.has("sismo")
+      ? "block"
+      : "none";
+
+
+  actualizarMapa();
+
+}
+
+
+/* =================================================
+   CAMBIAR RADIO
+================================================= */
+
+function actualizarRadio() {
+
+
+  alertRadius =
+
+    Number(
+
+      document.getElementById(
+        "radius"
+      ).value
+
+    );
+
+
+  document.getElementById(
+    "radiusValue"
+  ).textContent =
+
+    `${alertRadius} km`;
+
+
+  actualizarRadioUsuario();
+
+
+  cargarSismos();
+
+}
+
+
+/* =================================================
+   GPS EN TIEMPO REAL
+================================================= */
+
+function obtenerUbicacion() {
+
+
+  const status =
+    document.getElementById(
+      "locationStatus"
+    );
+
+
+  /*
+   * Verificar compatibilidad.
+   */
+
+  if (
+    !navigator.geolocation
+  ) {
+
+
+    status.innerHTML = `
+
+      <span style="color:#fca5a5">
+
+        ❌ La geolocalización
+        no está disponible.
+
+      </span>
+
+    `;
+
+
+    return;
+
+  }
+
+
+  /*
+   * Evitar crear múltiples
+   * seguimientos simultáneos.
+   */
+
+  if (
+    locationWatchId !== null
+  ) {
+
+    navigator.geolocation.clearWatch(
+      locationWatchId
+    );
+
+  }
+
+
+  status.innerHTML = `
+
+    <span style="color:#facc15">
+
+      📡 Buscando ubicación GPS...
+
+    </span>
+
+  `;
+
+
+  /*
+   * watchPosition es la función
+   * que permite seguimiento continuo.
+   */
+
+  locationWatchId =
+
+    navigator.geolocation.watchPosition(
+
+      position => {
+
+
+        /*
+         * Obtener coordenadas.
+         */
+
+        const lat =
+          position.coords.latitude;
+
+        const lng =
+          position.coords.longitude;
+
+
+        const accuracy =
+          position.coords.accuracy;
+
+
+        /*
+         * Guardar ubicación.
+         */
+
+        userLocation = {
+
+          lat:
+            lat,
+
+          lng:
+            lng
+
+        };
+
+
+        /*
+         * Mostrar datos.
+         */
+
+        status.innerHTML = `
+
+          <strong style="color:#86efac">
+
+            🟢 GPS en tiempo real
+
+          </strong>
+
+          <br>
+
+          Lat:
+          ${lat.toFixed(6)}
+
+          <br>
+
+          Lng:
+          ${lng.toFixed(6)}
+
+          <br>
+
+          Precisión:
+          ${Math.round(
+            accuracy
+          )} metros
+
+        `;
+
+
+        /*
+         * Actualizar marcador.
+         */
+
+        actualizarMarcadorUsuario();
+
+
+        /*
+         * Actualizar círculo.
+         */
+
+        actualizarRadioUsuario();
+
+
+        /*
+         * Centrar el mapa
+         * solamente la primera vez
+         * que obtenemos GPS.
+         */
+
+        if (
+          !window.gpsMapaCentrado
+        ) {
+
+
+          map.panTo({
+
+            lat:
+              lat,
+
+            lng:
+              lng
+
+          });
+
+
+          map.setZoom(
+            12
+          );
+
+
+          window.gpsMapaCentrado =
+            true;
+
+        }
+
+
+        /*
+         * Actualizar eventos
+         * según la nueva ubicación.
+         */
+
+        cargarSismos();
+
+
+      },
+
+
+      error => {
+
+
+        console.error(
+          "GPS:",
+          error
+        );
+
+
+        let message =
+          "No fue posible obtener la ubicación.";
+
+
+        if (
+          error.code === 1
+        ) {
+
+          message =
+            "Permiso de ubicación denegado.";
+
+        }
+
+
+        if (
+          error.code === 2
+        ) {
+
+          message =
+            "Ubicación no disponible.";
+
+        }
+
+
+        if (
+          error.code === 3
+        ) {
+
+          message =
+            "Tiempo de espera agotado.";
+
+        }
+
+
+        status.innerHTML = `
+
+          <span style="color:#fca5a5">
+
+            ❌ ${message}
+
+          </span>
+
+          <br>
+
+          <small>
+
+            Verifica los permisos
+            de ubicación del navegador.
+
+          </small>
+
+        `;
+
+      },
+
+
+      {
+
+        /*
+         * Importante para obtener
+         * la mejor precisión posible.
+         */
+
+        enableHighAccuracy:
+          true,
+
+        /*
+         * No utilizar posición
+         * almacenada en caché.
+         */
+
+        maximumAge:
+          0,
+
+        /*
+         * Esperar hasta 15 segundos.
+         */
+
+        timeout:
+          15000
+
+      }
+
+    );
+
+
+}
+
+
+/* =================================================
+   DETENER GPS
+================================================= */
+
+function detenerUbicacion() {
+
+
+  if (
+    locationWatchId !== null
+  ) {
+
+
+    navigator.geolocation.clearWatch(
+      locationWatchId
+    );
+
+
+    locationWatchId =
+      null;
+
+
+    document.getElementById(
+      "locationStatus"
+    ).innerHTML = `
+
+      <span style="color:#fbbf24">
+
+        ⏹ Seguimiento detenido
+
+      </span>
+
+    `;
+
+  }
+
+}
+
+
+/* =================================================
+   MARCADOR DEL USUARIO
+================================================= */
+
+function actualizarMarcadorUsuario() {
+
+
+  if (!map) {
+    return;
+  }
+
+
+  /*
+   * Crear marcador si no existe.
+   */
+
+  if (
+    !userMarker
+  ) {
+
+
+    userMarker =
+
+      new google.maps.Marker({
+
+        position:
+          userLocation,
+
+        map:
+          map,
+
+        title:
+          "Mi ubicación",
+
+        icon: {
+
+          path:
+            google.maps.SymbolPath.CIRCLE,
+
+          scale:
+            9,
+
+          fillColor:
+            "#2563eb",
+
+          fillOpacity:
+            1,
+
+          strokeColor:
+            "#ffffff",
+
+          strokeWeight:
+            3
+
+        }
+
+      });
+
+
+  } else {
+
+
+    /*
+     * Mover el marcador.
+     */
+
+    userMarker.setPosition(
+      userLocation
+    );
+
+  }
+
+}
+
+
+/* =================================================
+   RADIO DEL USUARIO
+================================================= */
+
+function actualizarRadioUsuario() {
+
+
+  if (!map) {
+    return;
+  }
+
+
+  /*
+   * Crear círculo si no existe.
+   */
+
+  if (
+    !userRadiusCircle
+  ) {
+
+
+    userRadiusCircle =
+
+      new google.maps.Circle({
+
+        map:
+          map,
+
+        center:
+          userLocation,
+
+        radius:
+          alertRadius * 1000,
+
+        fillColor:
+          "#2563eb",
+
+        fillOpacity:
+          0.06,
+
+        strokeColor:
+          "#60a5fa",
+
+        strokeOpacity:
+          0.55,
+
+        strokeWeight:
+          2
+
+      });
+
+
+  } else {
+
+
+    /*
+     * Mover círculo junto
+     * al usuario.
+     */
+
+    userRadiusCircle.setCenter(
+      userLocation
+    );
+
+
+    userRadiusCircle.setRadius(
+      alertRadius * 1000
+    );
+
+  }
+
+
+  document.getElementById(
+    "mapInfo"
+  ).textContent =
+
+    `Radio de alerta: ${alertRadius} km`;
+
+}
+
+
+/* =================================================
+   MOSTRAR UBICACIÓN
+================================================= */
+
+function mostrarUbicacion() {
+
+
+  actualizarMarcadorUsuario();
+
+  actualizarRadioUsuario();
+
+}
+
+
+/* =================================================
+   CENTRAR MAPA
+================================================= */
+
+function centrarMapa() {
+
+
+  if (!map) {
+    return;
+  }
+
+
+  map.panTo(
+    userLocation
+  );
+
+
+  map.setZoom(
+    12
+  );
+
+}
+
+
+/* =================================================
+   DISTANCIA HAVERSINE
+================================================= */
+
+function distanciaKm(
+
+  lat1,
+  lon1,
+  lat2,
+  lon2
+
+) {
+
+
+  const R =
+    6371;
+
+
+  const dLat =
+
+    (lat2 - lat1) *
+    Math.PI / 180;
+
+
+  const dLon =
+
+    (lon2 - lon1) *
+    Math.PI / 180;
+
+
+  const a =
+
+    Math.sin(
+      dLat / 2
+    ) ** 2 +
+
+    Math.cos(
+      lat1 *
+      Math.PI / 180
+    ) *
+
+    Math.cos(
+      lat2 *
+      Math.PI / 180
+    ) *
+
+    Math.sin(
+      dLon / 2
+    ) ** 2;
+
+
+  return (
+
+    2 *
+    R *
+    Math.atan2(
+
+      Math.sqrt(a),
+
+      Math.sqrt(1 - a)
+
+    )
+
+  );
+
+}
+
+
+/* =================================================
+   CARGAR SISMOS
+================================================= */
+
+async function cargarSismos() {
+
+
+  /*
+   * Solo consultar si
+   * el riesgo sísmico está activo.
+   */
+
+  if (
+    !activeRisks.has("sismo")
+  ) {
+
+    return;
+
+  }
+
+
+  const status =
+    document.getElementById(
+      "systemStatus"
+    );
+
+
+  status.textContent =
+    "● Actualizando";
+
+
+  try {
+
+
+    const response =
+
+      await fetch(
+
+        "https://earthquake.usgs.gov/" +
+        "earthquakes/feed/v1.0/summary/" +
+        "all_day.geojson"
+
+      );
+
+
+    if (
+      !response.ok
+    ) {
+
+      throw new Error(
+        "Error obteniendo sismos"
+      );
+
+    }
+
+
+    const data =
+      await response.json();
+
+
+    procesarSismos(
+      data.features
+    );
+
+
+    status.textContent =
+      "● Sistema activo";
+
+
+  } catch (error) {
+
+
+    console.error(
+      error
+    );
+
+
+    status.textContent =
+      "● Error de fuente";
+
+  }
+
+}
+
+
+/* =================================================
+   PROCESAR SISMOS
+================================================= */
+
+function procesarSismos(
+  features
+) {
+
+
+  /*
+   * Eliminar marcadores
+   * anteriores.
+   */
+
+  eventMarkers.forEach(
+
+    item => {
+
+      item.setMap(
+        null
+      );
+
+    }
+
+  );
+
+
+  eventMarkers = [];
+
+
+  /*
+   * Limpiar panel.
+   */
+
+  document.getElementById(
+    "alertsPanel"
+  ).innerHTML = "";
+
+
+  const events = [];
+
+
+  features.forEach(
+    feature => {
+
+
+      if (
+        !feature.geometry ||
+        !feature.geometry.coordinates
+      ) {
+
+        return;
+
+      }
+
+
+      const coords =
+        feature.geometry.coordinates;
+
+
+      const lng =
+        coords[0];
+
+
+      const lat =
+        coords[1];
+
+
+      const depth =
+        coords[2] || 0;
+
+
+      const magnitude =
+        Number(
+          feature.properties.mag
+        );
+
+
+      if (
+        !Number.isFinite(
+          magnitude
+        )
+      ) {
+
+        return;
+
+      }
+
+
+      /*
+       * Distancia respecto
+       * al usuario.
+       */
+
+      const distance =
+
+        distanciaKm(
+
+          userLocation.lat,
+
+          userLocation.lng,
+
+          lat,
+
+          lng
+
+        );
+
+
+      /*
+       * Filtrar por radio.
+       */
+
+      if (
+        distance >
+        alertRadius
+      ) {
+
+        return;
+
+      }
+
+
+      events.push({
+
+        id:
+          feature.id,
+
+        lat:
+          lat,
+
+        lng:
+          lng,
+
+        depth:
+          depth,
+
+        magnitude:
+          magnitude,
+
+        distance:
+          distance,
+
+        place:
+          feature.properties.place ||
+          "Ubicación desconocida",
+
+        time:
+          new Date(
+            feature.properties.time
+          )
+
+      });
+
+    }
+
+  );
+
+
+  /*
+   * Mayor magnitud primero.
+   */
+
+  events.sort(
+
+    (a,b) =>
+      b.magnitude -
+      a.magnitude
+
+  );
+
+
+  /*
+   * Dibujar eventos.
+   */
+
+  events.forEach(
+
+    event =>
+      dibujarEvento(
+        event
+      )
+
+  );
+
+
+  /*
+   * Mostrar alertas.
+   */
+
+  events
+    .slice(0,8)
+    .forEach(
+
+      event =>
+        mostrarAlerta(
+          event
+        )
+
+    );
+
+
+  /*
+   * Magnitud mínima.
+   */
+
+  const minMagnitude =
+    Number(
+
+      document.getElementById(
+        "minMagnitude"
+      ).value
+
+    );
+
+
+  /*
+   * Buscar evento nuevo
+   * que cumpla el nivel.
+   */
+
+  const alertEvent =
+
+    events.find(
+
+      event =>
+        event.magnitude >=
+        minMagnitude
+
+    );
+
+
+  if (
+    alertEvent
+  ) {
+
+
+    if (
+      !processedEvents.has(
+        alertEvent.id
+      )
+    ) {
+
+
+      processedEvents.add(
+        alertEvent.id
+      );
+
+
+      activarAlerta(
+        alertEvent
+      );
+
+    }
+
+  }
+
+}
+
+
+/* =================================================
+   DIBUJAR EVENTO EN MAPA
+================================================= */
+
+function dibujarEvento(
+  event
+) {
+
+
+  let color =
+    "#22c55e";
+
+
+  if (
+    event.magnitude >= 3
+  ) {
+
+    color =
+      "#eab308";
+
+  }
+
+
+  if (
+    event.magnitude >= 4
+  ) {
+
+    color =
+      "#f59e0b";
+
+  }
+
+
+  if (
+    event.magnitude >= 5
+  ) {
+
+    color =
+      "#ef4444";
+
+  }
+
+
+  const size =
+
+    Math.max(
+
+      6,
+
+      Math.pow(
+        1.8,
+        event.magnitude
+      )
+
+    );
+
+
+  const marker =
+
+    new google.maps.Marker({
+
+      position: {
+
+        lat:
+          event.lat,
+
+        lng:
+          event.lng
+
+      },
+
+      map:
+        map,
+
+      title:
+        `Sismo M${event.magnitude.toFixed(1)}`,
+
+      icon: {
+
+        path:
+          google.maps.SymbolPath.CIRCLE,
+
+        scale:
+          size,
+
+        fillColor:
+          color,
+
+        fillOpacity:
+          .65,
+
+        strokeColor:
+          "#ffffff",
+
+        strokeWeight:
+          2
+
+      }
+
+    });
+
+
+  /*
+   * Zona visual aproximada.
+   */
+
+  const impactRadius =
+
+    Math.min(
+
+      30000,
+
+      Math.max(
+
+        1000,
+
+        event.magnitude *
+        2500
+
+      )
+
+    );
+
+
+  const circle =
+
+    new google.maps.Circle({
+
+      map:
+        map,
+
+      center: {
+
+        lat:
+          event.lat,
+
+        lng:
+          event.lng
+
+      },
+
+      radius:
+        impactRadius,
+
+      fillColor:
+        color,
+
+      fillOpacity:
+        .04,
+
+      strokeColor:
+        color,
+
+      strokeOpacity:
+        .3,
+
+      strokeWeight:
+        1
+
+    });
+
+
+  /*
+   * Ventana informativa.
+   */
+
+  const info =
+
+    new google.maps.InfoWindow({
+
+      content: `
+
+        <div style="
+          color:#111;
+          font-family:Arial;
+          min-width:250px;
+        ">
+
+          <strong>
+
+            🚨 Sismo M
+            ${event.magnitude.toFixed(1)}
+
+          </strong>
+
+          <hr>
+
+          📍 ${event.place}
+
+          <br><br>
+
+          📏 Distancia:
+          ${event.distance.toFixed(1)}
+          km
+
+          <br>
+
+          🌊 Profundidad:
+          ${event.depth.toFixed(1)}
+          km
+
+          <br>
+
+          🧭 Coordenadas:
+
+          <br>
+
+          ${event.lat.toFixed(6)},
+          ${event.lng.toFixed(6)}
+
+          <br>
+
+          🕐
+          ${event.time.toLocaleString(
+            "es-CO"
+          )}
+
+        </div>
+
+      `
+
+    });
+
+
+  marker.addListener(
+
+    "click",
+
+    () => {
+
+      info.open(
+        map,
+        marker
+      );
+
+    }
+
+  );
+
+
+  eventMarkers.push(
+    marker
+  );
+
+
+  eventMarkers.push(
+    circle
+  );
+
+}
+
+
+/* =================================================
+   MOSTRAR TARJETA
+================================================= */
+
+function mostrarAlerta(
+  event
+) {
+
+
+  const panel =
+    document.getElementById(
+      "alertsPanel"
+    );
+
+
+  let level =
+    "NORMAL";
+
+
+  let className =
+    "";
+
+
+  if (
+    event.magnitude >= 3
+  ) {
+
+    level =
+      "PRECAUCIÓN";
+
+    className =
+      "warning";
+
+  }
+
+
+  if (
+    event.magnitude >= 4
+  ) {
+
+    level =
+      "ALERTA";
+
+    className =
+      "warning";
+
+  }
+
+
+  if (
+    event.magnitude >= 5
+  ) {
+
+    level =
+      "EMERGENCIA";
+
+    className =
+      "danger";
+
+  }
+
+
+  const card =
+    document.createElement(
+      "div"
+    );
+
+
+  card.className =
+    `alert-card ${className}`;
+
+
+  card.innerHTML = `
+
+    <div class="alert-header">
+
+      <div class="alert-title">
+
+        🌎 Sismo M
+        ${event.magnitude.toFixed(1)}
+
+      </div>
+
+      <div class="alert-level">
+
+        ${level}
+
+      </div>
+
+    </div>
+
+
+    <div class="alert-data">
+
+      📍 ${event.place}
+
+      <br>
+
+      📏
+      ${event.distance.toFixed(1)}
+      km de tu ubicación
+
+      <br>
+
+      🌊 Profundidad:
+      ${event.depth.toFixed(1)}
+      km
+
+      <br>
+
+      🧭
+      ${event.lat.toFixed(6)},
+      ${event.lng.toFixed(6)}
+
+      <br>
+
+      🕐
+      ${event.time.toLocaleString(
+        "es-CO"
+      )}
+
+    </div>
+
+  `;
+
+
+  panel.appendChild(
+    card
+  );
+
+}
+
+
+/* =================================================
+   AUDIO
+================================================= */
+
+function activarAudio() {
+
+
+  if (
+    !audioContext
+  ) {
+
+
+    audioContext =
+
+      new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+
+  }
+
+
+  if (
+    audioContext.state ===
+    "suspended"
+  ) {
+
+    audioContext.resume();
+
+  }
+
+
+  audioEnabled =
+    true;
+
+
+  const button =
+    document.getElementById(
+      "audioButton"
+    );
+
+
+  button.textContent =
+    "🔊 Sonido activo";
+
+
+  button.classList.add(
+    "active"
+  );
+
+
+  reproducirTono(
+    700,
+    .15
+  );
+
+}
+
+
+/* =================================================
+   TONO
+================================================= */
+
+function reproducirTono(
+  frequency,
+  duration
+) {
+
+
+  if (
+    !audioContext
+  ) {
+
+    return;
+
+  }
+
+
+  const oscillator =
+    audioContext.createOscillator();
+
+
+  const gain =
+    audioContext.createGain();
+
+
+  oscillator.connect(
+    gain
+  );
+
+
+  gain.connect(
+    audioContext.destination
+  );
+
+
+  oscillator.type =
+    "sine";
+
+
+  oscillator.frequency.value =
+    frequency;
+
+
+  const now =
+    audioContext.currentTime;
+
+
+  gain.gain.setValueAtTime(
+    .001,
+    now
+  );
+
+
+  gain.gain.linearRampToValueAtTime(
+    .25,
+    now + .02
+  );
+
+
+  gain.gain.linearRampToValueAtTime(
+    .001,
+    now + duration
+  );
+
+
+  oscillator.start(
+    now
+  );
+
+
+  oscillator.stop(
+    now + duration
+  );
+
+}
+
+
+/* =================================================
+   SIRENA
+================================================= */
+
+function reproducirAlarma() {
+
+
+  if (
+    !audioEnabled ||
+    !audioContext
+  ) {
+
+    return;
+
+  }
+
+
+  if (
+    audioContext.state ===
+    "suspended"
+  ) {
+
+    audioContext.resume();
+
+  }
+
+
+  const oscillator =
+    audioContext.createOscillator();
+
+
+  const gain =
+    audioContext.createGain();
+
+
+  oscillator.connect(
+    gain
+  );
+
+
+  gain.connect(
+    audioContext.destination
+  );
+
+
+  oscillator.type =
+    "square";
+
+
+  const now =
+    audioContext.currentTime;
+
+
+  oscillator.frequency.setValueAtTime(
+    600,
+    now
+  );
+
+
+  oscillator.frequency.linearRampToValueAtTime(
+    1200,
+    now + .35
+  );
+
+
+  oscillator.frequency.linearRampToValueAtTime(
+    600,
+    now + .70
+  );
+
+
+  oscillator.frequency.linearRampToValueAtTime(
+    1200,
+    now + 1.05
+  );
+
+
+  oscillator.frequency.linearRampToValueAtTime(
+    600,
+    now + 1.40
+  );
+
+
+  oscillator.frequency.linearRampToValueAtTime(
+    1200,
+    now + 1.75
+  );
+
+
+  oscillator.frequency.linearRampToValueAtTime(
+    600,
+    now + 2.10
+  );
+
+
+  gain.gain.setValueAtTime(
+    .001,
+    now
+  );
+
+
+  gain.gain.linearRampToValueAtTime(
+    .35,
+    now + .05
+  );
+
+
+  gain.gain.setValueAtTime(
+    .35,
+    now + 1.8
+  );
+
+
+  gain.gain.linearRampToValueAtTime(
+    .001,
+    now + 2.2
+  );
+
+
+  oscillator.start(
+    now
+  );
+
+
+  oscillator.stop(
+    now + 2.2
+  );
+
+}
+
+
+/* =================================================
+   PROBAR ALARMA
+================================================= */
+
+function probarAlarma() {
+
+
+  if (
+    !audioEnabled
+  ) {
+
+    activarAudio();
+
+  }
+
+
+  reproducirAlarma();
+
+
+  document.getElementById(
+    "emergencyValue"
+  ).textContent =
+    "🔔";
+
+
+  document.getElementById(
+    "emergencyText"
+  ).innerHTML = `
+
+    Esta es una prueba del sistema.
+
+    <br><br>
+
+    Si escuchaste la sirena,
+    el audio está funcionando.
+
+  `;
+
+
+  document.getElementById(
+    "emergencyOverlay"
+  ).classList.add(
+    "show"
+  );
+
+}
+
+
+/* =================================================
+   SIMULAR EVENTO
+================================================= */
+
+function simularEvento() {
+
+
+  const event = {
+
+    id:
+      "demo-" +
+      Date.now(),
+
+    lat:
+      userLocation.lat +
+      .04,
+
+    lng:
+      userLocation.lng +
+      .04,
+
+    depth:
+      12,
+
+    magnitude:
+      5.2,
+
+    distance:
+      distanciaKm(
+
+        userLocation.lat,
+
+        userLocation.lng,
+
+        userLocation.lat +
+          .04,
+
+        userLocation.lng +
+          .04
+
+      ),
+
+    place:
+      "Evento sísmico simulado",
+
+    time:
+      new Date()
+
+  };
+
+
+  dibujarEvento(
+    event
+  );
+
+
+  mostrarAlerta(
+    event
+  );
+
+
+  activarAlerta(
+    event
+  );
+
+
+}
+
+
+/* =================================================
+   ALERTA SÍSMICA
+================================================= */
+
+function activarAlerta(
+  event
+) {
+
+
+  /*
+   * Sonido.
+   */
+
+  if (
+    audioEnabled
+  ) {
+
+    reproducirAlarma();
+
+  }
+
+
+  /*
+   * Vibración.
+   */
+
+  if (
+    navigator.vibrate
+  ) {
+
+    navigator.vibrate([
+
+      500,
+      200,
+      500,
+      200,
+      800
+
+    ]);
+
+  }
+
+
+  /*
+   * Modal.
+   */
+
+  document.getElementById(
+    "emergencyValue"
+  ).textContent =
+
+    `M${event.magnitude.toFixed(1)}`;
+
+
+  document.getElementById(
+    "emergencyText"
+  ).innerHTML = `
+
+    Se detectó un sismo cerca
+    de tu ubicación.
+
+    <br><br>
+
+    📍 ${event.place}
+
+    <br>
+
+    📏 ${event.distance.toFixed(1)}
+    km de distancia
+
+    <br>
+
+    🌊 Profundidad:
+    ${event.depth.toFixed(1)}
+    km
+
+    <br>
+
+    🧭 ${event.lat.toFixed(6)},
+    ${event.lng.toFixed(6)}
+
+  `;
+
+
+  document.getElementById(
+    "emergencyOverlay"
+  ).classList.add(
+    "show"
+  );
+
+
+  /*
+   * Centrar mapa en el evento.
+   */
+
+  if (map) {
+
+    map.panTo({
+
+      lat:
+        event.lat,
+
+      lng:
+        event.lng
+
+    });
+
+  }
+
+}
+
+
+/* =================================================
+   CERRAR ALERTA
+================================================= */
+
+function cerrarEmergencia() {
+
+
+  document.getElementById(
+    "emergencyOverlay"
+  ).classList.remove(
+    "show"
+  );
+
+
+  if (
+    navigator.vibrate
+  ) {
+
+    navigator.vibrate(0);
+
+  }
+
+}
+
+
+/* =================================================
+   ACTUALIZAR MAPA
+================================================= */
+
+function actualizarMapa() {
+
+
+  mostrarUbicacion();
+
+
+  if (
+    activeRisks.has("sismo")
+  ) {
+
+    cargarSismos();
+
+  }
+
+}
+
+
+/* =================================================
+   MOBILE SIDEBAR
+================================================= */
+
+function toggleSidebar() {
+
+
+  document
+    .getElementById(
+      "sidebar"
+    )
+    .classList.toggle(
+      "open"
+    );
+
+}
+
+
+/* =================================================
+   GOOGLE MAPS
+================================================= */
+
+window.initMap =
+  initMap;
+
+
+</script>
+
+
+
+<!-- =================================
+     GOOGLE MAPS API
+================================= -->
+
+<script
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCLPoxjgwW0CDHSFiPzIkOt-C-Sru-NWO4&callback=initMap&v=weekly"
+  async
+  defer>
+</script>
+
+
+</body>
+
+</html>
+```
